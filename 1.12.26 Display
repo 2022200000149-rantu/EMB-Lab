@@ -6,10 +6,16 @@ void setup() {
   // put your setup code here, to run once:
   lcd.init();
   lcd.backlight();
-  lcd.print("Hello");
+ 
+  //lcd.clear();
+  lcd.setCursor(0,1); //0=column , 1 = row
+  lcd.print("December");
 }
 
 void loop() {
   // put your main code here, to run repeatedly:
-
+  lcd.blink();
+  delay(1000);
+  lcd.scrollDisplayRight();
+  delay(1000);
 }
