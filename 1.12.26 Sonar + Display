@@ -1,0 +1,41 @@
+#include <LiquidCrystal_I2C.h>
+
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+int trigPin = 7;
+int echoPin = 8;
+
+int currentRow = 0; // Tracks whether to print on row 0 or row 1
+
+void setup() {
+  lcd.init();
+  lcd.backlight();
+
+  pinMode(trigPin, OUTPUT);
+  pinMode(echoPin, INPUT);
+}
+
+void loop() {
+  digitalWrite(trigPin, LOW);
+  delayMicroseconds(2);
+  
+  digitalWrite(trigPin, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(trigPin, LOW);
+  
+  float duration = pulseIn(echoPin, HIGH);
+  float distance = (0.0343 * duration) / 2;
+
+  // Clear the specific line before printing new data so old digits don't linger
+  lcd.setCursor(0, currentRow);
+  lcd.print("                "); // 16 spaces to wipe the row
+
+  // Move cursor back to the start of that row and print
+  lcd.setCursor(0, currentRow);
+  lcd.print(distance);
+  lcd.print(" cm");
+
+  // Toggle row between 0 (top) and 1 (bottom)
+  currentRow = (currentRow == 0) ? 1 : 0;
+
+  delay(1000);
+}
